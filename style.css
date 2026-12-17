@@ -32,7 +32,7 @@ h1, h2, h3, h4 { font-family: Fredoka, Nunito, sans-serif; }
 [hidden] { display: none !important; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-#app { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-width: 1240px; margin: 0 auto; box-shadow: 0 0 60px rgba(0,0,0,.5); }
+#app { height: 100dvh; width: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 
 /* ---------- HUD: hanging shop sign + brass plaques ---------- */
 .hud { display: flex; align-items: center; gap: 14px; padding: 8px 14px; background: linear-gradient(#24160f, #1b100a); border-bottom: 3px solid #120a06; flex-wrap: wrap; }
@@ -81,7 +81,7 @@ body.aksam .arka { filter: saturate(.85) brightness(.85) sepia(.12); }
 }
 .tezgah-sus { position: absolute; left: 0; right: 0; bottom: calc(100% - 12px); pointer-events: none; }
 .tezgah-sus svg { width: 100%; height: auto; display: block; }
-.musteri-kutu { position: absolute; z-index: 2; bottom: 12%; left: 5%; width: min(36%, 260px); }
+.musteri-kutu { position: absolute; z-index: 2; bottom: 12%; left: 5%; width: min(36%, 300px); }
 .musteri svg { width: 100%; display: block; filter: drop-shadow(0 6px 10px rgba(42,26,18,.25)); }
 .etiket { position: absolute; z-index: 5; left: 4%; width: min(40%, 300px); bottom: 3%; padding: 5px 10px 6px; border-radius: 10px; background: linear-gradient(#f9df8f, #d9a93a); border: 1px solid #8a6418; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 3px 6px rgba(0,0,0,.35); color: #3b2410; }
 .musteri-ad { font-size: 12.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; min-height: 15px; }
@@ -92,7 +92,7 @@ body.aksam .arka { filter: saturate(.85) brightness(.85) sepia(.12); }
 .ucan { position: absolute; top: 10%; right: 8%; font: 700 28px Fredoka, sans-serif; z-index: 6; -webkit-text-stroke: 1.5px #fff; pointer-events: none; }
 
 .balon {
-  position: absolute; z-index: 5; top: 6%; left: calc(5% + min(36%, 260px) + 14px); right: 210px; max-width: 540px;
+  position: absolute; z-index: 5; top: 6%; left: calc(5% + min(36%, 300px) + 14px); right: 210px; max-width: 600px;
   background: #fffdf7; border: 3px solid var(--kahve); border-radius: 20px; padding: 14px 16px;
   box-shadow: 6px 6px 0 rgba(42,26,18,.28);
 }
@@ -247,7 +247,7 @@ button.buyuk { font: 600 22px Fredoka, sans-serif; padding: 12px 34px; border-ra
 .son-kutu button { font: 600 20px Fredoka; padding: 10px 28px; border-radius: 999px; min-height: 50px; }
 
 /* ---------- First-guest guide ---------- */
-.rehber { position: fixed; z-index: 15; left: 50%; top: calc(58dvh - 30px); transform: translateX(-50%); max-width: min(92vw, 560px); background: var(--hardal); color: var(--kahve); border: 3px solid var(--kahve); border-radius: 14px; padding: 8px 16px; font-weight: 900; text-align: center; box-shadow: 4px 4px 0 rgba(0,0,0,.3); pointer-events: none; }
+.rehber { position: fixed; z-index: 15; right: 16px; bottom: 16px; max-width: min(44vw, 520px); background: var(--hardal); color: var(--kahve); border: 3px solid var(--kahve); border-radius: 14px; padding: 8px 16px; font-weight: 900; text-align: center; box-shadow: 4px 4px 0 rgba(0,0,0,.3); pointer-events: none; }
 .rehber::before { content: '★ '; color: var(--domates); }
 .parla { position: relative; z-index: 2; outline: 4px solid var(--hardal) !important; outline-offset: 2px; animation: rehberNabiz 1s ease-in-out infinite; }
 @keyframes rehberNabiz { 50% { outline-color: var(--domates); transform: translateY(-3px); } }
@@ -287,5 +287,5 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   .bar-btn button { min-height: 42px; font-size: 14.5px; }
   .kedi { width: 110px; left: 30%; }
   .kuyruk { display: none; }
-  .rehber { top: calc(52dvh - 34px); font-size: 13px; padding: 6px 10px; }
+  .rehber { right: 8px; bottom: 8px; max-width: 58vw; font-size: 12.5px; padding: 6px 10px; }
 }
