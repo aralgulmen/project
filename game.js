@@ -25,8 +25,8 @@ let sesAcik = true;
 function sesleriYukle() {
   if (!window.Howl) return;
   ['zil', 'degirmen', 'espresso', 'buhar', 'dokus', 'buz', 'para', 'mutlu', 'uzgun', 'tik', 'fokur', 'miyav']
-    .forEach(n => SES[n] = new Howl({ src: ['sfx/' + n + '.wav'], volume: 0.6 }));
-  SES.fon = new Howl({ src: ['sfx/fon.wav'], loop: true, volume: 0.25 });
+    .forEach(n => SES[n] = new Howl({ src: [n + '.wav'], volume: 0.6 }));
+  SES.fon = new Howl({ src: ['fon.wav'], loop: true, volume: 0.25 });
 }
 function cal(n, sure) {
   if (!sesAcik || !SES[n]) return;

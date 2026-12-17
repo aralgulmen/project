@@ -101,9 +101,9 @@ Kahve listesi İstanbul'daki bir kafenin QR menüsündeki kahve bölümünden al
 - Sipariş fişi tırtıklı kenarlı bir kâğıt, mini oyunlar ise çizgili tarif kartlarında açılıyor.
 - Bütün yazılar arka planlarıyla yüksek kontrastlı, ana düğmeler domates kırmızısı üstüne beyaz yazı.
 
-**Görseller nasıl yapıldı?** Oyundaki bütün görseller (dükkân arka planı, 12 müşteri portresi, kedi, bardaklar, espresso makinesi, cezve, V60, araç ikonları, latte desenleri ve fal fincanı) yapay zekâ yardımıyla **kodla çizilmiş SVG** olarak üretildi (`js/art.js`). Gölge ve ışık için SVG gradyanları kullanıldı. İnternetten indirilmiş tek bir görsel, stok fotoğraf, gerçek kişi yüzü, marka ya da logo yok. Müşteri portreleri parçalardan oluşuyor (ten rengi, saç tipi, kıyafet, aksesuar) ve yüz ifadeleri müşterinin sabrına göre değişiyor: mutlu, normal ya da üzgün.
+**Görseller nasıl yapıldı?** Oyundaki bütün görseller (dükkân arka planı, 12 müşteri portresi, kedi, bardaklar, espresso makinesi, cezve, V60, araç ikonları, latte desenleri ve fal fincanı) yapay zekâ yardımıyla **kodla çizilmiş SVG** olarak üretildi (`art.js`). Gölge ve ışık için SVG gradyanları kullanıldı. İnternetten indirilmiş tek bir görsel, stok fotoğraf, gerçek kişi yüzü, marka ya da logo yok. Müşteri portreleri parçalardan oluşuyor (ten rengi, saç tipi, kıyafet, aksesuar) ve yüz ifadeleri müşterinin sabrına göre değişiyor: mutlu, normal ya da üzgün.
 
-**Sesler:** Kapı zili, kahve değirmeni, espresso akışı, süt buharı, buz şıkırtısı, cezve fokurtusu, para sesi, kedi miyavlaması ve arka plandaki lo-fi müzik döngüsü Python (NumPy) ile **sentezlenerek üretildi**. Yani ses dosyalarının hepsi bu proje için sıfırdan yapıldı (`sfx/`).
+**Sesler:** Kapı zili, kahve değirmeni, espresso akışı, süt buharı, buz şıkırtısı, cezve fokurtusu, para sesi, kedi miyavlaması ve arka plandaki lo-fi müzik döngüsü Python (NumPy) ile **sentezlenerek üretildi**. Yani ses dosyalarının hepsi bu proje için sıfırdan yapıldı (`.wav` dosyaları).
 
 ---
 
@@ -116,15 +116,16 @@ Kahve listesi İstanbul'daki bir kafenin QR menüsündeki kahve bölümünden al
 Seçilen kütüphane sayısı: **2** (sınır en fazla 3).
 
 ### Dosya yapısı
+Bütün dosyalar reponun ana klasöründe duruyor (GitHub'a tarayıcıdan yüklerken klasör gerekmesin diye):
 ```
 index.html      → sayfa iskeleti, HUD, sahne, bar tezgâhı
+style.css       → görsel dil, düzen ve telefon uyumu
+data.js         → menü, tarifler, tatlılar, 18 müşteri ve diyaloglar
+art.js          → bütün SVG çizimleri
+game.js         → oyun motoru: sohbet, sabır, mini oyunlar, puanlama, rehber
+*.wav           → sentezlenmiş sesler (zil, değirmen, espresso, buhar, …)
 favicon.svg     → sekme ikonu (kahve fincanı)
 og.png          → link paylaşılınca görünen önizleme görseli
-style.css       → görsel dil, düzen ve telefon uyumu
-js/data.js      → menü, tarifler, tatlılar, 18 müşteri ve diyaloglar
-js/art.js       → bütün SVG çizimleri
-js/game.js      → oyun motoru: sohbet, sabır, mini oyunlar, puanlama
-sfx/*.wav       → sentezlenmiş sesler
 ```
 
 ### Puanlama nasıl çalışıyor? (`degerlendir()` fonksiyonu)
