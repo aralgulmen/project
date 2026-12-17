@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Köşe Kahve — A Day at the Coffee Shop</title>
+<meta name="claude:search" content="A browser barista game: spend one day running a small seaside coffee shop in Şile, chatting with quirky customers and preparing their orders from real recipes. Includes espresso, milk steaming, Turkish coffee in a cezve and V60 pour-over mini games, coffee fortune telling, latte art and a poet who orders in riddles. Warm, detailed cartoon café illustrations; a cozy café simulation game.">
+<meta name="description" content="A day at a seaside coffee shop: chat with customers and brew their coffee with real recipes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800;900&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="hud">
+    <div class="tabela"><span class="logo">Köşe Kahve</span><small>est. Şile · seaside coffee</small></div>
+    <div class="hud-bilgi">
+      <span class="plaka"><small>Time</small><b id="saat">08:00</b></span>
+      <span class="plaka"><small>Guest</small><b id="sayac">1/8</b></span>
+      <span class="plaka kasa-kutu"><small>Till</small><b id="kasa">₺0</b></span>
+    </div>
+    <div class="hud-btn">
+      <button id="kitapBtn">Recipes</button>
+      <button id="sesBtn">Sound: on</button>
+    </div>
+  </header>
+
+  <section class="sahne" aria-label="Coffee shop">
+    <div id="arka" class="arka"></div>
+    <div id="kuyruk" class="kuyruk"></div>
+    <div id="musteriKutu" class="musteri-kutu">
+      <div id="musteri" class="musteri"></div>
+    </div>
+    <div id="balon" class="balon" hidden><p id="balonMetin"></p><div id="secenekler" class="secenekler"></div></div>
+    <div id="fis" class="fis" hidden></div>
+    <div id="kedi" class="kedi" hidden></div>
+    <div class="tezgah"><div id="tezgahSus" class="tezgah-sus"></div></div>
+    <div class="etiket"><div id="musteriAd" class="musteri-ad"></div><div class="sabir" title="Patience"><span>Patience</span><div><div id="sabirBar"></div></div></div></div>
+  </section>
+
+  <section class="bar" aria-label="Bar counter">
+    <div id="bardakSecim" class="bardak-secim"></div>
+    <div class="bardak-alani">
+      <div id="bardak" class="bardak"><p class="bos">Pick a cup from the shelf</p></div>
+      <div class="bar-btn">
+        <button id="dokBtn" title="Empty the cup and start over">Empty</button>
+        <button id="servisBtn" class="ana">Serve</button>
+      </div>
+      <ul id="adimLog" class="adim-log"></ul>
+    </div>
+    <div class="araclar">
+      <div id="sekmeler" class="sekmeler"></div>
+      <div id="aracGrid" class="arac-grid"></div>
+    </div>
+  </section>
+</div>
+
+<div id="bilgi" class="bilgi" hidden></div>
+<div id="modal" class="modal" hidden><div id="modalKutu" class="modal-kutu"></div></div>
+<div id="sonEkran" class="ekran" hidden></div>
+
+<div id="baslik" class="ekran baslik">
+  <div class="baslik-kutu">
+    <div class="baslik-tabela">
+      <p class="ust">A little shop by the sea in Şile</p>
+      <h1>Köşe Kahve</h1>
+      <p class="alt">A day at the coffee shop</p>
+    </div>
+    <p>It's 8 a.m. The shutters are up and the espresso machine is warm. Who will walk through the door today? A poet, a fortune-telling auntie, a designer who can't make up his mind… Chat with them, brew their orders with <b>real recipes</b> and serve them before their patience runs out.</p>
+    <ol class="nasil">
+      <li><b>Listen.</b> Chat with each guest and work out what they really want.</li>
+      <li><b>Brew.</b> Pick the right cup and add each step in order.</li>
+      <li><b>Nail the timing.</b> Pull the shot, steam the milk and watch the cezve.</li>
+    </ol>
+    <button id="baslaBtn" class="ana buyuk">Open the shop</button>
+  </div>
+</div>
+
+<!-- Libraries: GSAP (animation) and Howler.js (sound) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
