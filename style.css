@@ -246,6 +246,13 @@ button.buyuk { font: 600 22px Fredoka, sans-serif; padding: 12px 34px; border-ra
 .rekor { font-weight: 900; color: var(--karo); }
 .son-kutu button { font: 600 20px Fredoka; padding: 10px 28px; border-radius: 999px; min-height: 50px; }
 
+/* ---------- First-guest guide ---------- */
+.rehber { position: fixed; z-index: 15; left: 50%; top: calc(58dvh - 30px); transform: translateX(-50%); max-width: min(92vw, 560px); background: var(--hardal); color: var(--kahve); border: 3px solid var(--kahve); border-radius: 14px; padding: 8px 16px; font-weight: 900; text-align: center; box-shadow: 4px 4px 0 rgba(0,0,0,.3); pointer-events: none; }
+.rehber::before { content: '★ '; color: var(--domates); }
+.parla { position: relative; z-index: 2; outline: 4px solid var(--hardal) !important; outline-offset: 2px; animation: rehberNabiz 1s ease-in-out infinite; }
+@keyframes rehberNabiz { 50% { outline-color: var(--domates); transform: translateY(-3px); } }
+.nota { position: absolute; z-index: 7; bottom: 30%; font: 700 30px Fredoka, sans-serif; color: var(--kahve); -webkit-text-stroke: 1px #fff; pointer-events: none; }
+
 /* ---------- Primary buttons: always readable (white on tomato) ---------- */
 button.ana, .mini-btns button.ana, .bar-btn button.ana, .son-kutu button.ana {
   background: linear-gradient(#ee6a52, #d9472f); color: #fff; border: 2px solid #9c3020; box-shadow: 0 4px 0 #9c3020; text-shadow: 0 1px 0 rgba(0,0,0,.25);
@@ -280,4 +287,5 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   .bar-btn button { min-height: 42px; font-size: 14.5px; }
   .kedi { width: 110px; left: 30%; }
   .kuyruk { display: none; }
+  .rehber { top: calc(52dvh - 34px); font-size: 13px; padding: 6px 10px; }
 }

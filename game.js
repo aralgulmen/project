@@ -74,7 +74,7 @@ function miniFincan(k) { return ART.cup(k, 'm'); }
 $('sekmeler').innerHTML = TOOL_TABS.map(t => `<button data-tab="${t.id}">${t.ad}</button>`).join('');
 $('sekmeler').addEventListener('click', e => {
   const b = e.target.closest('[data-tab]'); if (!b) return;
-  S.tab = b.dataset.tab; araclariCiz(); cal('tik');
+  S.tab = b.dataset.tab; araclariCiz(); cal('tik'); rehberGuncelle();
 });
 function araclariCiz() {
   document.querySelectorAll('#sekmeler button').forEach(b => b.classList.toggle('aktif', b.dataset.tab === S.tab));
@@ -93,9 +93,9 @@ $('servisBtn').addEventListener('click', servisEt);
 /* ---------- Gün akışı ---------- */
 function yeniGun() {
   S.kasa = 0; S.saat = GUN.baslangic; S.sira = 0;
-  S.istatistik = { servis: 0, yildiz: 0, giden: 0, enIyi: null, bahsis: 0 };
+  S.istatistik = { servis: 0, yildiz: 0, giden: 0, enIyi: null, bahsis: 0, tatli: 0, tatliPara: 0 };
   // Yıldız müşteriler her gün gelsin, gerisi karışık
-  const ozel = ['hasan', 'zeynep', 'kerem', 'deniz', 'aylin', 'selin'];
+  const ozel = ['hasan', 'zeynep', 'kerem', 'deniz', 'aylin', 'selin', 'baran', 'ozan', 'tuncer'];
   const digerleri = karistir(CUSTOMERS.filter(c => !ozel.includes(c.id))).slice(0, GUN.musteriSayisi - 5);
   S.liste = karistir([...karistir(ozel).slice(0, 5).map(id => CUSTOMERS.find(c => c.id === id)), ...digerleri]);
   S.kediSirasi = 2 + Math.floor(Math.random() * 4);
@@ -109,12 +109,14 @@ async function sonrakiMusteri() {
   const c = S.liste[S.sira];
   const m = S.m = {
     c, mood: 55 + Math.random() * 15 + (S.kediBonus || 0),
-    siparis: rnd(Object.keys(MENU)),   // everyone orders at random from the whole menu
+    // everyone orders at random from the whole menu (the fortune teller is a bit more likely to want Turkish coffee)
+    siparis: c.tip === 'fal' && Math.random() < .5 ? 'turk' : rnd(Object.keys(MENU)),
     seker: rnd(SEKER),
     desen: rnd(['kalp', 'lale', 'rozet']),
     uyari: {}, indirim: 0
   };
   S.kediBonus = 0;
+  S.rehberAktif = !S.rehberBitti && S.sira === 0;   // the guide runs for the very first guest
   kuyrukCiz();
   bardakSifirla(false);
   $('fis').hidden = true;
@@ -204,6 +206,7 @@ function tarifAnlat(k) {
 
 async function sohbet(m) {
   S.faz = 'sohbet';
+  rehberGuncelle();
   const c = m.c;
   // 1) Selamlaşma
   const s = await konus(c.selam, c.secenek);
@@ -234,8 +237,8 @@ async function sohbet(m) {
   // 3) Ek etkileşimler
   if (c.quiz) {
     const q = await konus(c.quiz.t, karistir(c.quiz.secenek));
-    if (q.dogru) { moodEkle(20); cal('mutlu'); await konus('Correct! People here really know their coffee.', DEVAM); }
-    else { moodEkle(-10); await konus('Wrong. Blooming releases the CO₂ trapped in the coffee. Noted…', DEVAM); }
+    if (q.dogru) { moodEkle(20); cal('mutlu'); await konus(c.quiz.evet || 'Correct! People here really know their coffee.', DEVAM); }
+    else { moodEkle(-10); await konus(c.quiz.hayir || 'Wrong. Blooming releases the CO₂ trapped in the coffee. Noted…', DEVAM); }
   }
   if (c.soru) {
     const q = await konus(c.soru.t, c.soru.secenek);
@@ -264,6 +267,7 @@ let sonZaman = 0;
 function hazirlikBasla() {
   S.faz = 'hazirlik';
   document.body.classList.add('hazirlik');
+  rehberGuncelle();
   sonZaman = performance.now();
   requestAnimationFrame(dongu);
 }
@@ -309,6 +313,7 @@ function bardakSec(k) {
   $('bardak').innerHTML = ART.cup(k);
   document.querySelectorAll('.bardak-btn').forEach(b => b.classList.toggle('secili', b.dataset.cup === k));
   G.fromTo('#bardak svg', { y: -40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .45, ease: 'bounce.out' });
+  rehberGuncelle();
 }
 function bardakSifirla(animasyon) {
   const bitir = () => {
@@ -316,6 +321,7 @@ function bardakSifirla(animasyon) {
     $('bardak').innerHTML = '<p class="bos">Pick a cup from the shelf</p>';
     $('adimLog').innerHTML = '';
     document.querySelectorAll('.bardak-btn').forEach(b => b.classList.remove('secili'));
+    rehberGuncelle();
   };
   if (animasyon && S.bardak) G.to('#bardak svg', { rotation: 100, x: 120, autoAlpha: 0, duration: .5, onComplete: bitir });
   else bitir();
@@ -417,6 +423,7 @@ async function aracKullan(key) {
   katmanEkle(key);
   await bekle(350);
   mesgul = false;
+  rehberGuncelle();
   // Kararsız müşteri: iki adımdan sonra fikrini değiştirir!
   if (S.m.c.tip === 'kararsiz' && S.adimlar.length === Math.min(2, MENU[S.m.siparis].adimlar.length) && !S.m.degisti) kararsizOlay();
 }
@@ -634,6 +641,8 @@ async function servisEt() {
     S.kalite.push(await miniSanat());
   }
   S.faz = 'sonuc'; document.body.classList.remove('hazirlik');
+  if (S.rehberAktif) { S.rehberAktif = false; S.rehberBitti = true; }
+  rehberGuncelle();
   balonKapat();
   const sonuc = degerlendir();
   // Bardak müşteriye kayar
@@ -655,7 +664,10 @@ async function servisEt() {
   if (sonuc.notlar.length) await konus('Barista notes: ' + sonuc.notlar.join(' · ') + (odenen ? ` — Paid: ${tl(odenen)}` : ' — Left without paying.'), DEVAM);
   else if (odenen) await konus(`That's ${tl(fiyat)}, plus a ${tl(bahsis)} tip. Have a lovely day!`, DEVAM);
 
+  if (m.c.tip === 'elestirmen') await elestirmenOlayi(yildiz);
+  if (yildiz >= 1) await tatliTeklifi(m);
   if (m.c.tip === 'fal' && m.siparis === 'turk' && yildiz >= 1) await falOlayi();
+  if (m.c.tip === 'muzisyen' && yildiz >= 1) await muzisyenOlayi();
   await musteriGider(yildiz >= 1);
   bardakSifirla(false);
   ilerle();
@@ -729,7 +741,77 @@ function konusKedi() {
   });
 }
 
-/* ---------- Saat, HUD, gün sonu ---------- */
+
+/* ---------- Upselling a dessert from the pastry case ---------- */
+async function tatliTeklifi(m) {
+  const secenek = karistir(Object.keys(DESSERTS)).slice(0, 2);
+  const s = await konus('(glances at the pastry case on the counter)', [
+    ...secenek.map(k => ({ t: `Offer a ${DESSERTS[k].ad} (${tl(DESSERTS[k].fiyat)})`, k })),
+    { t: 'Just say goodbye', k: null }
+  ]);
+  if (!s.k) return;
+  const sever = m.c.tatli || [];
+  const alir = sever.includes(s.k) || (sever.length && Math.random() < .5);
+  if (alir) {
+    const d = DESSERTS[s.k];
+    S.kasa += d.fiyat; S.istatistik.tatli++; S.istatistik.tatliPara += d.fiyat;
+    moodEkle(8); cal('para'); paraUcur(d.fiyat); hudGuncelle();
+    await konus(sever.includes(s.k) ? rnd(['That\'s my favourite! How did you know?', 'Oh yes, I can\'t say no to that!', 'You read my mind. Yes, please!']) : 'Hmm… why not, I deserve a treat today!', DEVAM);
+  } else if (!sever.length) {
+    await konus(rnd(['No sweets for me, thanks. I\'m keeping it simple.', 'That looks lovely, but I don\'t eat sugar. Thanks though!']), DEVAM);
+  } else {
+    await konus(`Not that one, thanks. Maybe a ${DESSERTS[rnd(sever)].ad} next time!`, DEVAM);
+  }
+}
+
+/* ---------- The street musician plays a song ---------- */
+async function muzisyenOlayi() {
+  const s = await konus('Can I play a song for your café? On the house!', [{ t: 'Please do! 🎸', e: true }, { t: 'Maybe another time', e: false }]);
+  if (!s.e) return;
+  cal('mutlu');
+  for (let i = 0; i < 8; i++) {
+    const el = document.createElement('div');
+    el.className = 'nota'; el.textContent = i % 2 ? '♪' : '♫';
+    el.style.left = (10 + Math.random() * 70) + '%';
+    document.querySelector('.sahne').appendChild(el);
+    G.fromTo(el, { y: 0, autoAlpha: 0, rotation: -20 }, { y: -160, autoAlpha: 1, rotation: 20, duration: 2.2, delay: i * .2, ease: 'sine.out', onComplete: () => el.remove() });
+  }
+  S.kediBonus = 20;
+  await konus('(plays an old Black Sea melody; everyone in the café starts humming)', DEVAM);
+  bilgi('What a song! The next guest will arrive in a great mood.');
+}
+
+/* ---------- The quiet guest was a food critic ---------- */
+async function elestirmenOlayi(yildiz) {
+  const yorum = yildiz === 3 ? 'Five stars. Expect a queue at your door next week.' : yildiz === 2 ? 'A solid three-star review: good, but not legendary.' : 'I\'m afraid the review won\'t be kind.';
+  await konus(`(closes the notebook) I should tell you: I write for "Coastal Tastes" magazine. ${yorum}`, DEVAM);
+  if (yildiz === 3) { S.kasa += 200; hudGuncelle(); paraUcur(200); cal('mutlu'); bilgi('Great review! +₺200 from new customers.'); }
+}
+
+/* ---------- First-guest guide: highlights the next step ---------- */
+const SEKME_AD = Object.fromEntries(TOOL_TABS.map(t => [t.id, t.ad]));
+function rehberGuncelle() {
+  document.querySelectorAll('.parla').forEach(e => e.classList.remove('parla'));
+  const kutu = $('rehber');
+  if (!S.rehberAktif || !S.m) { kutu.hidden = true; return; }
+  let metin = '', hedef = null;
+  if (S.faz === 'sohbet') metin = 'Guide: answer in the speech bubble. Friendly answers keep the guest patient.';
+  else if (S.faz === 'hazirlik') {
+    const r = MENU[S.m.siparis];
+    if (!S.bardak) { metin = `Step 1 · Pick the ${CUPS[r.bardak].ad.toLowerCase()} from the shelf.`; hedef = `.bardak-btn[data-cup="${r.bardak}"]`; }
+    else if (S.bardak !== r.bardak) { metin = `Wrong cup! Press "Empty", then pick the ${CUPS[r.bardak].ad.toLowerCase()}.`; hedef = '#dokBtn'; }
+    else if (S.adimlar.length < r.adimlar.length) {
+      const k = r.adimlar[S.adimlar.length], n = S.adimlar.length + 2;
+      if (S.tab !== TOOLS[k].kat) { metin = `Step ${n} · Open the "${SEKME_AD[TOOLS[k].kat]}" tab.`; hedef = `[data-tab="${TOOLS[k].kat}"]`; }
+      else { metin = `Step ${n} · Tap "${TOOLS[k].ad}".`; hedef = `[data-tool="${TOOLS[k].kat === S.tab ? k : ''}"]`; }
+    } else { metin = 'All done! Tap "Serve" to hand it over.'; hedef = '#servisBtn'; }
+  }
+  if (!metin) { kutu.hidden = true; return; }
+  kutu.textContent = metin; kutu.hidden = false;
+  if (hedef) document.querySelectorAll(hedef).forEach(e => e.classList.add('parla'));
+}
+
+/* ---------- Clock, HUD and end of day ---------- */
 function ilerle() {
   S.m = null; S.sira++;
   $('musteriAd').textContent = ''; sabirCiz();
@@ -764,6 +846,7 @@ function gunSonu() {
   $('sonEkran').innerHTML = `<div class="son-kutu"><h2>Closing time!</h2><p class="unvan">${unvan}</p>
     <div class="ozet"><div><b>${tl(S.kasa)}</b><span>earned</span></div><div><b>${ist.servis}</b><span>served</span></div><div><b>${ort} ★</b><span>average</span></div><div><b>${tl(ist.bahsis)}</b><span>tips</span></div></div>
     ${ist.enIyi ? `<p>Best coffee of the day: <b>${ist.enIyi.icecek}</b> for ${ist.enIyi.ad} (${ist.enIyi.puan} points).</p>` : ''}
+    ${ist.tatli ? `<p>Desserts sold from the pastry case: <b>${ist.tatli}</b> (${tl(ist.tatliPara)}).</p>` : '<p>No desserts sold today. Try offering one next time!</p>'}
     ${ist.giden ? `<p>${ist.giden} customer${ist.giden > 1 ? 's' : ''} got tired of waiting and left.</p>` : '<p>Nobody left because of the wait. Bravo!</p>'}
     <p class="rekor">${S.kasa > rekor ? 'New record!' : 'Your record: ' + tl(rekor)}</p>
     <button class="ana" id="yeniGunBtn">Start a new day</button></div>`;

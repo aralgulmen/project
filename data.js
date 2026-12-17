@@ -118,7 +118,7 @@ const SEKER = ['no sugar (sade)', 'a little (az)', 'medium (orta)', 'sweet (şek
    --------------------------------------------------------- */
 const CUSTOMERS = [
   {
-    id: 'ece', ad: 'Ece', rol: 'Student in finals week',
+    id: 'ece', tatli: ['brownie', 'tree'], ad: 'Ece', rol: 'Student in finals week',
     gorunus: { ten: '#f2c7a5', sac: '#2b1a12', sacTip: 'topuz', kiyafet: '#6c8cd5', aksesuar: 'gozluk', goz: '#4a3020' },
     sabir: 1, siparis: ['double', 'iceamericano'],
     selam: 'Goood morning… I studied data structures until 3 a.m. My eyes keep closing.',
@@ -133,7 +133,7 @@ const CUSTOMERS = [
     sonra: { mutlu: 'With this coffee I\'ll eat data structures for breakfast! Thanks!', uzgun: 'Hmm… it\'ll do. Off to study.' }
   },
   {
-    id: 'hasan', ad: 'Uncle Hasan', rol: 'Retired fisherman, a regular',
+    id: 'hasan', tatli: ['biscotto'], ad: 'Uncle Hasan', rol: 'Retired fisherman, a regular',
     gorunus: { ten: '#d9a07a', sac: '#d9d9d9', sacTip: 'kel', kiyafet: '#3e6b5a', aksesuar: 'kasket', biyik: true, goz: '#3a5a6a' },
     sabir: 0.6, siparis: ['turk'], seker: 'medium (orta)',
     selam: 'Good morning, my child! The sea is flat as a sheet today. In my day we\'d have pulled in the nets by now.',
@@ -142,10 +142,10 @@ const CUSTOMERS = [
       { t: 'Welcome, uncle. What will it be today?', m: 10, c: 'Something different today, my child. Life is short!' },
       { t: 'I\'m a bit busy, uncle, let me take your order.', m: -10, c: 'You young people, always in a hurry… Fine, fine.' }
     ],
-    sonra: { mutlu: 'Mashallah, the foam is just right! Bless your hands, my child.', uzgun: 'Turkish coffee without foam is like fish without salt, my child…' }
+    sonra: { mutlu: 'Mashallah, just right! Bless your hands, my child.', uzgun: 'This is like fish without salt, my child…' }
   },
   {
-    id: 'zeynep', ad: 'Auntie Zeynep', rol: 'The neighbourhood fortune teller',
+    id: 'zeynep', tatli: ['redvelvet', 'maritozzo'], ad: 'Auntie Zeynep', rol: 'The neighbourhood fortune teller',
     gorunus: { ten: '#efc09a', sac: '#7a2f2f', sacTip: 'kivircik', kiyafet: '#9b4f96', aksesuar: 'kupe', goz: '#3a6a3a' },
     sabir: 0.8, siparis: ['turk'], seker: 'no sugar (sade)', tip: 'fal',
     selam: 'Hello, my dear! I have a feeling today: your luck is about to open up. If you make me a Turkish coffee, I\'ll even read the grounds!',
@@ -153,10 +153,10 @@ const CUSTOMERS = [
       { t: 'A fortune? Let\'s see who reads whose cup today 😄', m: 15, c: 'Oh! You read cups too? Let\'s see how good you are!' },
       { t: 'I don\'t believe in fortunes, but my coffee is great.', m: 0, c: 'Don\'t believe, but do listen, my dear, hehe.' }
     ],
-    sonra: { mutlu: 'Ohh, the coffee and the fortune were both wonderful. May your luck be plenty!', uzgun: 'What fortune could come out of these grounds, dear…' }
+    sonra: { mutlu: 'Ohh, the coffee and the fortune were both wonderful. May your luck be plenty!', uzgun: 'Hmm, not quite my cup of coffee, dear…' }
   },
   {
-    id: 'kerem', ad: 'Kerem', rol: 'A designer who can never decide',
+    id: 'kerem', tatli: ['maritozzo', 'pistachio', 'brownie'], ad: 'Kerem', rol: 'A designer who can never decide',
     gorunus: { ten: '#e8b48f', sac: '#c9822b', sacTip: 'dalgali', kiyafet: '#e2a83b', aksesuar: 'kulaklik', goz: '#5a3a22' },
     sabir: 0.9, siparis: ['latte'], tip: 'kararsiz', yeni: 'cappuccino',
     selam: 'Hi! Um… what should I get? Everything sounds good… OK, I think I know. Probably.',
@@ -167,7 +167,7 @@ const CUSTOMERS = [
     sonra: { mutlu: 'Perfect! I made the right call… didn\'t I?', uzgun: 'I should have ordered the other one…' }
   },
   {
-    id: 'selin', ad: 'Selin', rol: 'Coffee taster',
+    id: 'selin', tatli: ['biscotto'], ad: 'Selin', rol: 'Coffee taster',
     gorunus: { ten: '#f5d0b5', sac: '#111111', sacTip: 'kahkul', kiyafet: '#2f2f2f', aksesuar: 'bere', goz: '#2a2a2a' },
     sabir: 0.7, siparis: ['v60', 'chemex'], tip: 'snob',
     selam: 'Hello. When were your beans roasted? Ethiopia or Colombia?',
@@ -182,7 +182,7 @@ const CUSTOMERS = [
     sonra: { mutlu: 'Balanced, clean… I\'m posting this. 9 out of 10.', uzgun: 'Over-extracted. Bitter. 4 out of 10.' }
   },
   {
-    id: 'mert', ad: 'Mr. Mert', rol: 'A manager glued to his phone',
+    id: 'mert', tatli: [], ad: 'Mr. Mert', rol: 'A manager glued to his phone',
     gorunus: { ten: '#dcae8c', sac: '#3b2a20', sacTip: 'kisa', kiyafet: '#25364d', aksesuar: 'kravat', goz: '#3a2a1a' },
     sabir: 1.8, siparis: ['americano', 'double', 'blackeye'],
     selam: '(on the phone) …yes, the presentation is at 10. — To you: Quickly please, I have a meeting.',
@@ -193,7 +193,7 @@ const CUSTOMERS = [
     sonra: { mutlu: 'Right on time. You\'ve earned a tip.', uzgun: 'Now I\'m late for the meeting. Great.' }
   },
   {
-    id: 'deniz', ad: 'Deniz', rol: 'A poet who orders in verse',
+    id: 'deniz', tatli: ['redvelvet'], ad: 'Deniz', rol: 'A poet who orders in verse',
     gorunus: { ten: '#c98e6a', sac: '#5b3a8c', sacTip: 'uzun', kiyafet: '#d6604a', aksesuar: 'atki', goz: '#4a2a5a' },
     sabir: 0.7, tip: 'bilmece',
     bilmeceler: [
@@ -210,7 +210,7 @@ const CUSTOMERS = [
     sonra: { mutlu: 'I wrote a line: "The barista understood me, the cup spoke." Thank you.', uzgun: 'Misunderstood again… the fate of poets.' }
   },
   {
-    id: 'mike', ad: 'Mike', rol: 'A tourist exploring Şile',
+    id: 'mike', tatli: ['pistachio', 'tree', 'brownie'], ad: 'Mike', rol: 'A tourist exploring Şile',
     gorunus: { ten: '#f7d7c4', sac: '#e8c35a', sacTip: 'kisa', kiyafet: '#4fa37a', aksesuar: 'sapka', goz: '#3a6a9a' },
     sabir: 1, siparis: ['icesalted', 'icelatte', 'coldbrew'], tip: 'turist',
     selam: 'Merhaba! Uh… that\'s the only Turkish I know. Oh, and "Teşekkürler"! Is this the famous Şile?',
@@ -222,7 +222,7 @@ const CUSTOMERS = [
     sonra: { mutlu: 'This is AMAZING! Çok… güzel? Did I say it right? Teşekkürler!', uzgun: 'Hmm, not what I expected, but OK.' }
   },
   {
-    id: 'aylin', ad: 'Aylin', rol: 'A creator who films latte art',
+    id: 'aylin', tatli: ['pistachio', 'redvelvet'], ad: 'Aylin', rol: 'A creator who films latte art',
     gorunus: { ten: '#f0c4a0', sac: '#e07a9a', sacTip: 'atkuyrugu', kiyafet: '#f2e8d5', aksesuar: 'kupe', goz: '#5a3a22' },
     sabir: 0.9, siparis: ['latte', 'cappuccino', 'flatwhite'], tip: 'sanat',
     selam: 'Hiii! I\'m filming for my coffee channel today. Make it look pretty for the camera!',
@@ -233,7 +233,7 @@ const CUSTOMERS = [
     sonra: { mutlu: 'This pattern is going viral! I\'m tagging you!', uzgun: 'Hmm, maybe a filter can save this…' }
   },
   {
-    id: 'can', ad: 'Can', rol: 'A developer coming off a night shift',
+    id: 'can', tatli: ['brownie'], ad: 'Can', rol: 'A developer coming off a night shift',
     gorunus: { ten: '#b67b55', sac: '#1d1d1d', sacTip: 'kivircik', kiyafet: '#444f5e', aksesuar: 'kulaklik', goz: '#2a1a10' },
     sabir: 1, siparis: ['coldbrew', 'icemocha', 'espchai'],
     selam: 'Hey… I fought a bug all night. It was a missing semicolon. One semicolon!',
@@ -244,7 +244,7 @@ const CUSTOMERS = [
     sonra: { mutlu: 'This coffee returns 200 OK. 👍', uzgun: 'Coffee 404: flavour not found.' }
   },
   {
-    id: 'nur', ad: 'Mrs. Nur', rol: 'Head of the book club',
+    id: 'nur', tatli: ['biscotto', 'maritozzo'], ad: 'Mrs. Nur', rol: 'Head of the book club',
     gorunus: { ten: '#e3b391', sac: '#8a8a8a', sacTip: 'topuz', kiyafet: '#7d5a3c', aksesuar: 'gozluk', goz: '#4a4a3a' },
     sabir: 0.6, siparis: ['filtre', 'mocha', 'whitemocha', 'chemex'],
     selam: 'Hello, dear. This week our club is reading a novel set by the sea. The smell of coffee suits it perfectly.',
@@ -255,7 +255,7 @@ const CUSTOMERS = [
     sonra: { mutlu: 'A perfect end-of-chapter coffee. Thank you.', uzgun: 'Hmm, this chapter was a little weak.' }
   },
   {
-    id: 'emre', ad: 'Emre', rol: 'Runner back from the beach',
+    id: 'emre', tatli: [], ad: 'Emre', rol: 'Runner back from the beach',
     gorunus: { ten: '#c48a62', sac: '#3d2817', sacTip: 'kisa', kiyafet: '#e0473a', aksesuar: 'bandana', goz: '#3a2a1a' },
     sabir: 1.2, siparis: ['icefilter', 'iceamericano', 'icechai', 'ristretto'],
     selam: 'Hey! I just ran 10 km along the beach. My heart is still pounding!',
@@ -264,8 +264,90 @@ const CUSTOMERS = [
       { t: '10 km? I can barely make it to the fridge 😄', m: 12, c: 'Haha, come run with me tomorrow then!' }
     ],
     sonra: { mutlu: 'Energy restored! See you tomorrow.', uzgun: 'That was a bit of a let-down after the run.' }
+  },
+  {
+    id: 'defne', tatli: ['maritozzo', 'redvelvet'], ad: 'Defne', rol: 'Surf instructor at Şile beach',
+    gorunus: { ten: '#c98e6a', sac: '#e8b04a', sacTip: 'dalgali', kiyafet: '#2fa7b8', aksesuar: 'kupe', goz: '#3a6a5a' },
+    sabir: 1,
+    selam: 'Morning! The waves were perfect at sunrise. Now I need coffee and something sweet, in that order!',
+    secenek: [
+      { t: 'Sunrise surfing? That\'s the dream. Was the water cold?', m: 18, c: 'Freezing! But that\'s how you know you\'re alive, haha.' },
+      { t: 'Good morning! Sand on the floor, though… 😅', m: -8, c: 'Oops! Sorry, sorry, I\'ll shake my feet outside.' }
+    ],
+    sonra: { mutlu: 'This tastes like a perfect wave. See you after the evening session!', uzgun: 'Hmm, that was a wipe-out. It happens!' }
+  },
+  {
+    id: 'tuncer', tatli: ['biscotto'], ad: 'Prof. Tuncer', rol: 'Physics professor who measures everything',
+    gorunus: { ten: '#e0b08c', sac: '#f0f0f0', sacTip: 'kivircik', kiyafet: '#6b5a8c', aksesuar: 'gozluk', biyik: true, goz: '#3a4a6a' },
+    sabir: 0.7,
+    selam: 'Good day! Did you know coffee is a beautiful thermodynamics experiment? Every cup is a lesson in heat transfer.',
+    secenek: [
+      { t: 'Then today\'s experiment is on me, professor!', m: 18, c: 'Excellent attitude! Science and caffeine, the perfect pair.' },
+      { t: 'I just make coffee, professor, no physics here.', m: -5, c: 'Everything is physics, young barista. Everything!' }
+    ],
+    quiz: { t: 'A quick question: why do we not use boiling water for coffee, but about 90–96 °C?',
+            secenek: [ { t: 'Boiling water extracts bitter compounds and burns the flavour.', dogru: true },
+                       { t: 'Because boiling water is heavier.', dogru: false },
+                       { t: 'It makes the cup crack.', dogru: false } ],
+            evet: 'Exactly! Above about 96 °C the bitter compounds take over. Ten points!', hayir: 'Not quite. Boiling water over-extracts the bitter compounds. Physics, my friend!' },
+    sonra: { mutlu: 'A flawless experiment! Results: delicious. I\'ll mention you in my lecture.', uzgun: 'Hypothesis rejected. Let\'s repeat the experiment tomorrow.' }
+  },
+  {
+    id: 'yusuf', tatli: [], ad: 'Master Yusuf', rol: 'Weaver of traditional Şile cloth',
+    gorunus: { ten: '#c8906a', sac: '#5a5a5a', sacTip: 'kisa', kiyafet: '#f2efe6', aksesuar: 'atki', biyik: true, goz: '#4a3a2a' },
+    sabir: 0.8,
+    selam: 'Peace be with you. My loom has been working since dawn. Şile cloth is woven slowly, like good coffee is made slowly.',
+    secenek: [
+      { t: 'I\'d love to see how you weave it one day.', m: 20, c: 'Come by the workshop! The threads are cotton, the patterns are from my grandmother.' },
+      { t: 'Isn\'t it faster with machines now?', m: -5, c: 'Faster, yes. But the soul? The soul is in the hands.' }
+    ],
+    sonra: { mutlu: 'Made with patience, like my cloth. Bless your hands.', uzgun: 'Too hasty, my child. Slow down a little.' }
+  },
+  {
+    id: 'baran', tatli: ['brownie', 'tree', 'maritozzo'], ad: 'Baran', rol: 'Street musician with a guitar', tip: 'muzisyen',
+    gorunus: { ten: '#d9a07a', sac: '#2a1a12', sacTip: 'uzun', kiyafet: '#3d6b52', aksesuar: 'sapka', goz: '#3a2a1a' },
+    sabir: 1,
+    selam: 'Hey hey! I play by the harbour every evening. Today\'s tips paid for exactly one coffee. Let\'s make it count!',
+    secenek: [
+      { t: 'A musician! What do you play?', m: 18, c: 'A bit of everything: old Black Sea songs, some jazz, whatever the sea asks for.' },
+      { t: 'Don\'t play in here, OK? 😅', m: -10, c: 'Ouch. Tough crowd today.' }
+    ],
+    sonra: { mutlu: 'This coffee has rhythm! You know what? Let me play something for your café.', uzgun: 'Off-key, my friend. A little off-key.' }
+  },
+  {
+    id: 'ozan', tatli: ['pistachio', 'redvelvet', 'biscotto'], ad: 'Ozan', rol: 'A quiet guest taking notes…', tip: 'elestirmen',
+    gorunus: { ten: '#e8bc98', sac: '#1d1d1d', sacTip: 'kahkul', kiyafet: '#1f2a36', aksesuar: 'gozluk', goz: '#2a2a2a' },
+    sabir: 0.9,
+    selam: 'Hello. (He looks around slowly and writes something in a small black notebook.)',
+    secenek: [
+      { t: 'Welcome! First time here? I\'ll make it a good one.', m: 15, c: 'We\'ll see. (He writes something down.)' },
+      { t: 'Are you… writing about us?', m: 5, c: 'Just notes. Don\'t mind me. (Writes faster.)' }
+    ],
+    sonra: { mutlu: 'Hm. Interesting.', uzgun: 'Hm. I see.' }
+  },
+  {
+    id: 'sophie', tatli: ['maritozzo', 'pistachio'], ad: 'Sophie', rol: 'French exchange student',
+    gorunus: { ten: '#f5d4bc', sac: '#8a4a2a', sacTip: 'atkuyrugu', kiyafet: '#e8d24a', aksesuar: 'bere', goz: '#4a6a3a' },
+    sabir: 1,
+    selam: 'Bonjour! Oh pardon, I mean merhaba! In Paris the coffee is tiny and expensive. Here everyone is so friendly!',
+    secenek: [
+      { t: 'Bonjour! Welcome to Şile. How\'s your Turkish going?', m: 20, c: 'Çok iyi… no, çok güzel? Both? Haha, I\'m learning!' },
+      { t: 'Paris coffee can\'t beat ours, you\'ll see.', m: 10, c: 'Ooh, a challenge! I accept, monsieur barista.' }
+    ],
+    sonra: { mutlu: 'C\'est magnifique! Better than Paris, but don\'t tell anyone.', uzgun: 'Hmm… almost like Paris. Not a compliment, désolée.' }
   }
 ];
+
+// Desserts in the pastry case (from the café menu)
+const DESSERTS = {
+  maritozzo: { ad: 'Strawberry Maritozzo', fiyat: 450 },
+  pistachio: { ad: 'Pistachio Maritozzo', fiyat: 450 },
+  brownie:   { ad: 'Triple Chocolate Brownie', fiyat: 420 },
+  tree:      { ad: 'Christmas Tree Cookie', fiyat: 420 },
+  biscotto:  { ad: 'Pistachio Biscotto', fiyat: 465 },
+  redvelvet: { ad: 'Red Velvet Slice', fiyat: 465 }
+};
+
 
 // The day: how many customers, opening and closing time
 const GUN = { musteriSayisi: 8, baslangic: 8, bitis: 20 };

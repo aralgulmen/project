@@ -9,7 +9,7 @@
 
 ## Fikir
 
-Şile'de, deniz kenarındaki küçük bir kahve dükkânında barista olarak bir gün geçiriyorsun. Saat 08:00'de kepenkleri açıyorsun, akşam 20:00'de kapatıyorsun. Gün boyunca kapıdan sekiz farklı müşteri giriyor. Her birinin kendine göre bir derdi, bir hikâyesi ve bir siparişi var.
+Şile'de, deniz kenarındaki küçük bir kahve dükkânında barista olarak bir gün geçiriyorsun. Saat 08:00'de kepenkleri açıyorsun, akşam 20:00'de kapatıyorsun. Gün boyunca 18 karakterlik bir kadrodan seçilen sekiz müşteri kapıdan giriyor. Her birinin kendine göre bir derdi, bir hikâyesi ve bir siparişi var.
 
 **Oyunun dili İngilizce:** arayüz, diyaloglar, menü ve tarifler İngilizce. Hikâye Şile'de geçtiği için birkaç Türkçe kelime ("Hoş geldin", "sade", "orta", "şekerli") bilerek bırakıldı.
 
@@ -37,8 +37,19 @@ Her müşteri menüdeki 28 kahveden **rastgele** birini sipariş eder, yani her 
 | **Mike** (turist) | Kahvenin adını bilmez, **tarifini anlatır**; sen hangi kahve olduğunu tahmin edersin |
 | **Ece** (final haftasındaki öğrenci) | **İndirim** ister: vermek ya da vermemek senin kararın |
 | **Mr. Mert** (aceleci yönetici) | Sabrı çok çabuk biter |
+| **Baran** (sokak müzisyeni) | Kahvesini beğenirse kafede şarkı çalar, sıradaki müşteri neşeli gelir |
+| **Ozan** (sessiz misafir) | Defterine not alır; servisten sonra bir **yemek eleştirmeni** olduğu ortaya çıkar. 3 yıldız verirsen iyi yorum yazar ve kasaya +₺200 girer |
+| **Prof. Tuncer** (fizik profesörü) | Kahvenin termodinamiğini anlatır, suyun neden kaynar olmaması gerektiğini sorar |
+| **Master Yusuf** (Şile bezi dokumacısı) | Şile bezinin el tezgâhında nasıl dokunduğunu anlatır |
+| **Defne** (sörf hocası) ve **Sophie** (Fransız değişim öğrencisi) | Sahilden ve Paris'ten hikâyeleriyle gelen müşteriler |
 | **Can, Mrs. Nur, Emre** | Kendi kişilikleri ve hikâyeleri olan diğer müşteriler |
 | **Bulut** (dükkânın kedisi) | Gün içinde bir kez uğrar. Onu sev ya da mama ver; sıradaki müşteri daha neşeli gelir |
+
+### Tatlı vitrini ve damak zevkleri
+Her müşterinin kendi tatlı zevki var. Kimi brownie sever, kimi fıstıklı maritozzo; Mr. Mert, Emre ve Master Yusuf ise hiç tatlı yemez. Kahve beğenilirse barista vitrindeki iki tatlıdan birini önerebilir. Müşteri sevdiği tatlıyı hemen alır, başka bir tatlıyı belki alır, tatlı yemeyen müşteri ise kibarca reddeder. Gün sonu ekranında satılan tatlılar ve kazanılan para da gösterilir.
+
+### İlk müşteride rehber
+Oyunu ilk kez açan biri ne yapacağını hemen anlasın diye ilk müşteride sarı bir rehber çıkıyor ve sıradaki doğru adımı yanıp sönen bir çerçeveyle gösteriyor: "Bardağı seç", "Süt sekmesini aç", "Servis et" gibi. İlk servisten sonra rehber kayboluyor.
 
 ### Menü ve tarifler
 Kahve listesi İstanbul'daki bir kafenin QR menüsündeki kahve bölümünden alındı (sıcak, nitelikli ve soğuk kahveler, toplam 28 içecek). Tarifler oyunda adım adım uygulanıyor:
@@ -107,8 +118,10 @@ Seçilen kütüphane sayısı: **2** (sınır en fazla 3).
 ### Dosya yapısı
 ```
 index.html      → sayfa iskeleti, HUD, sahne, bar tezgâhı
+favicon.svg     → sekme ikonu (kahve fincanı)
+og.png          → link paylaşılınca görünen önizleme görseli
 style.css       → görsel dil, düzen ve telefon uyumu
-js/data.js      → menü, tarifler, araçlar, müşteriler ve diyaloglar
+js/data.js      → menü, tarifler, tatlılar, 18 müşteri ve diyaloglar
 js/art.js       → bütün SVG çizimleri
 js/game.js      → oyun motoru: sohbet, sabır, mini oyunlar, puanlama
 sfx/*.wav       → sentezlenmiş sesler
